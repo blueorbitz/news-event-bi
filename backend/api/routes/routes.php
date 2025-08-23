@@ -62,6 +62,24 @@ $router->addRoute('POST', 'api/test/json', function($params = [], $router = null
     ], 'JSON request processed successfully');
 });
 
+// Database health check route
+$router->addRoute('GET', 'api/db/health', function($params = [], $router = null) {
+    try {
+        require_once __DIR__ . '/../database/DatabaseManager.php';
+        
+        $db = DatabaseManager::getInstance();
+        $result = $db->testConnection();
+        
+        if ($result['success']) {
+            $router->sendJsonResponse($result, 'Database connection successful');
+        } else {
+            $router->sendErrorResponse('Database connection failed: ' . $result['error'], 503);
+        }
+    } catch (Exception $e) {
+        $router->sendErrorResponse('Database error: ' . $e->getMessage(), 503);
+    }
+});
+
 // Example routes for different HTTP methods (to be implemented in later tasks)
 // $router->addRoute('GET', 'api/data', function($params = []) {
 //     // Will be implemented in task 10

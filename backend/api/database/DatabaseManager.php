@@ -181,11 +181,11 @@ class DatabaseManager {
     public function testConnection() {
         try {
             $connection = $this->getConnection();
-            $result = $connection->query('SELECT VERSION() as version, NOW() as current_time')->fetch();
+            $result = $connection->query('SELECT VERSION() as version, NOW() as server_time')->fetch();
             return [
                 'success' => true,
                 'mysql_version' => $result['version'],
-                'current_time' => $result['current_time'],
+                'current_time' => $result['server_time'],
                 'database' => $this->config['name']
             ];
         } catch (Exception $e) {
