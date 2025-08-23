@@ -1,6 +1,6 @@
-# Database Setup Guide
+# Database Setup and Management
 
-This guide explains how to set up and use the MySQL database connection for the economic data backend.
+This guide explains how to set up and manage the MySQL database for the economic data backend.
 
 ## Prerequisites
 

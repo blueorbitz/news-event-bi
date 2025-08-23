@@ -1,5 +1,9 @@
 # CSV Backfill Tool
 
+> **Note**: This documentation has been moved to [backend/docs/csv-import.md](../../docs/csv-import.md). Please refer to the centralized documentation for the most up-to-date information.
+
+# CSV Backfill Tool
+
 This tool allows you to import historical economic data from CSV files into the database. It supports both Core PPI and Core CPI data with flexible CSV format handling.
 
 ## Quick Start
