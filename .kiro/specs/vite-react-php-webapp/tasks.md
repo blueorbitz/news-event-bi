@@ -32,16 +32,14 @@
   - Create error handling utilities for API calls
   - _Requirements: 3.2, 5.2_
 
-- [-] 6. Initialize PHP backend structure
-
-
+- [x] 6. Initialize PHP backend structure
 
   - Create backend directory with index.php entry point
   - Set up basic directory structure for API routes
   - Create .htaccess for URL rewriting if needed
   - _Requirements: 2.1, 4.1_
 
-- [ ] 7. Implement PHP request routing system
+- [x] 7. Implement PHP request routing system
   - Create simple router that handles different HTTP methods
   - Implement URL path parsing and route matching
   - Add support for route parameters extraction

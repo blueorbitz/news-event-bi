@@ -33,17 +33,37 @@ function getJsonInput() {
     return json_decode($input, true);
 }
 
-// Define routes
-$routes['GET']['api/health'] = function() {
+// Define routes using the router
+// Basic health check route
+$router->addRoute('GET', 'api/health', function($params = []) {
     sendJsonResponse(['status' => 'OK', 'message' => 'Backend is running']);
-};
+});
 
-// Example routes (to be implemented in later tasks)
-// $routes['GET']['api/data'] = function() {
-//     // Will be implemented in task 10
-// };
+// Example route with parameter (demonstrates parameter extraction)
+$router->addRoute('GET', 'api/test/{id}', function($params = []) {
+    sendJsonResponse([
+        'message' => 'Route with parameter working',
+        'id' => $params['id'] ?? null,
+        'all_params' => $params
+    ]);
+});
 
-// $routes['POST']['api/data'] = function() {
+// Example route with multiple parameters
+$router->addRoute('GET', 'api/users/{userId}/posts/{postId}', function($params = []) {
+    sendJsonResponse([
+        'message' => 'Multiple parameters extracted',
+        'userId' => $params['userId'] ?? null,
+        'postId' => $params['postId'] ?? null,
+        'all_params' => $params
+    ]);
+});
+
+// Example routes for different HTTP methods (to be implemented in later tasks)
+// $router->addRoute('GET', 'api/data', function($params = []) {
 //     // Will be implemented in task 10
-// };
+// });
+
+// $router->addRoute('POST', 'api/data', function($params = []) {
+//     // Will be implemented in task 10
+// });
 ?>
