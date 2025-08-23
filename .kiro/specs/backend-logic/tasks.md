@@ -31,7 +31,7 @@
   - Implement error handling for network failures and malformed HTML
   - _Requirements: 3.1, 3.2, 3.3, 3.4, 5.4_
 
-- [ ] 6. Add data storage and duplicate handling
+- [x] 6. Add data storage and duplicate handling
   - Implement logic to store scraped data in appropriate database tables
   - Add duplicate detection and handling (update existing or skip duplicates)
   - Create data validation before database insertion
