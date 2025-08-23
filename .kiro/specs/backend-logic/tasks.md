@@ -24,7 +24,7 @@
   - Add date range filtering and pagination support to repositories
   - _Requirements: 1.3, 2.4, 4.3_
 
-- [ ] 5. Create web scraping functionality
+- [x] 5. Create web scraping functionality
   - Implement HTML parser using DOMDocument to extract table data from investing.com pages
   - Create EconomicDataScraper class with methods to scrape Core PPI and Core CPI data
   - Add data extraction logic to parse Type, ReleaseDate, Time, Actual, Forecast, and Previous values
