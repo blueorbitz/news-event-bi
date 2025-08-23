@@ -80,12 +80,137 @@ $router->addRoute('GET', 'api/db/health', function($params = [], $router = null)
     }
 });
 
-// Example routes for different HTTP methods (to be implemented in later tasks)
-// $router->addRoute('GET', 'api/data', function($params = []) {
-//     // Will be implemented in task 10
-// });
+// Core PPI API endpoint
+$router->addRoute('GET', 'api/core-ppi', function($params = [], $router = null) {
+    try {
+        require_once __DIR__ . '/../repositories/CorePPIRepository.php';
+        require_once __DIR__ . '/../models/EconomicData.php';
+        require_once __DIR__ . '/../models/DataValidator.php';
+        
+        $repository = new CorePPIRepository();
+        
+        // Get query parameters
+        $startDate = isset($_GET['start_date']) ? $_GET['start_date'] : null;
+        $endDate = isset($_GET['end_date']) ? $_GET['end_date'] : null;
+        $limit = isset($_GET['limit']) ? (int)$_GET['limit'] : 100;
+        $offset = isset($_GET['offset']) ? (int)$_GET['offset'] : 0;
+        
+        // Validate pagination parameters
+        if ($limit < 1 || $limit > 1000) {
+            $router->sendErrorResponse('Limit must be between 1 and 1000', 400);
+        }
+        
+        if ($offset < 0) {
+            $router->sendErrorResponse('Offset must be non-negative', 400);
+        }
+        
+        // Fetch data based on date range
+        if ($startDate || $endDate) {
+            // Validate date formats
+            if ($startDate && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $startDate)) {
+                $router->sendErrorResponse('start_date must be in YYYY-MM-DD format', 400);
+            }
+            if ($endDate && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $endDate)) {
+                $router->sendErrorResponse('end_date must be in YYYY-MM-DD format', 400);
+            }
+            
+            $data = $repository->findByDateRange($startDate, $endDate, $limit, $offset);
+            $totalRecords = $repository->count($startDate, $endDate);
+        } else {
+            $data = $repository->findAll($limit, $offset);
+            $totalRecords = $repository->count();
+        }
+        
+        // Convert EconomicData objects to arrays
+        $dataArray = [];
+        foreach ($data as $item) {
+            $dataArray[] = $item->toArray();
+        }
+        
+        // Prepare response with metadata
+        $response = [
+            'data' => $dataArray,
+            'meta' => [
+                'total_records' => $totalRecords,
+                'returned_records' => count($dataArray),
+                'limit' => $limit,
+                'offset' => $offset,
+                'start_date' => $startDate,
+                'end_date' => $endDate
+            ]
+        ];
+        
+        $router->sendJsonResponse($response, 'Core PPI data retrieved successfully');
+        
+    } catch (Exception $e) {
+        $router->sendErrorResponse('Failed to retrieve Core PPI data: ' . $e->getMessage(), 500);
+    }
+});
 
-// $router->addRoute('POST', 'api/data', function($params = []) {
-//     // Will be implemented in task 10
-// });
+// Core CPI API endpoint
+$router->addRoute('GET', 'api/core-cpi', function($params = [], $router = null) {
+    try {
+        require_once __DIR__ . '/../repositories/CoreCPIRepository.php';
+        require_once __DIR__ . '/../models/EconomicData.php';
+        require_once __DIR__ . '/../models/DataValidator.php';
+        
+        $repository = new CoreCPIRepository();
+        
+        // Get query parameters
+        $startDate = isset($_GET['start_date']) ? $_GET['start_date'] : null;
+        $endDate = isset($_GET['end_date']) ? $_GET['end_date'] : null;
+        $limit = isset($_GET['limit']) ? (int)$_GET['limit'] : 100;
+        $offset = isset($_GET['offset']) ? (int)$_GET['offset'] : 0;
+        
+        // Validate pagination parameters
+        if ($limit < 1 || $limit > 1000) {
+            $router->sendErrorResponse('Limit must be between 1 and 1000', 400);
+        }
+        
+        if ($offset < 0) {
+            $router->sendErrorResponse('Offset must be non-negative', 400);
+        }
+        
+        // Fetch data based on date range
+        if ($startDate || $endDate) {
+            // Validate date formats
+            if ($startDate && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $startDate)) {
+                $router->sendErrorResponse('start_date must be in YYYY-MM-DD format', 400);
+            }
+            if ($endDate && !preg_match('/^\d{4}-\d{2}-\d{2}$/', $endDate)) {
+                $router->sendErrorResponse('end_date must be in YYYY-MM-DD format', 400);
+            }
+            
+            $data = $repository->findByDateRange($startDate, $endDate, $limit, $offset);
+            $totalRecords = $repository->count($startDate, $endDate);
+        } else {
+            $data = $repository->findAll($limit, $offset);
+            $totalRecords = $repository->count();
+        }
+        
+        // Convert EconomicData objects to arrays
+        $dataArray = [];
+        foreach ($data as $item) {
+            $dataArray[] = $item->toArray();
+        }
+        
+        // Prepare response with metadata
+        $response = [
+            'data' => $dataArray,
+            'meta' => [
+                'total_records' => $totalRecords,
+                'returned_records' => count($dataArray),
+                'limit' => $limit,
+                'offset' => $offset,
+                'start_date' => $startDate,
+                'end_date' => $endDate
+            ]
+        ];
+        
+        $router->sendJsonResponse($response, 'Core CPI data retrieved successfully');
+        
+    } catch (Exception $e) {
+        $router->sendErrorResponse('Failed to retrieve Core CPI data: ' . $e->getMessage(), 500);
+    }
+});
 ?>

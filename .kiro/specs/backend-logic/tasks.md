@@ -37,7 +37,7 @@
   - Create data validation before database insertion
   - _Requirements: 2.4, 3.5, 5.1, 5.2_
 
-- [ ] 7. Create API endpoints for Core PPI and CPI data
+- [x] 7. Create API endpoints for Core PPI and CPI data
   - Add GET /api/core-ppi endpoint to existing router
   - Add GET /api/core-cpi endpoint to existing router
   - Implement date range filtering with start_date and end_date parameters
