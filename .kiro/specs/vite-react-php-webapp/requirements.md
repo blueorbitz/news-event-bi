@@ -56,7 +56,6 @@ This feature involves creating a full-stack web application with a modern fronte
 
 #### Acceptance Criteria
 
-1. WHEN writing code THEN the system SHALL include ESLint and Prettier configuration for the frontend
-2. WHEN developing THEN the system SHALL provide TypeScript support with proper type checking
-3. WHEN committing code THEN the system SHALL include basic Git configuration and ignore files
-4. WHEN running the application THEN the system SHALL provide environment variable support for configuration
+1. WHEN developing THEN the system SHALL provide TypeScript support with proper type checking
+2. WHEN committing code THEN the system SHALL include basic Git configuration and ignore files
+3. WHEN running the application THEN the system SHALL provide environment variable support for configuration
