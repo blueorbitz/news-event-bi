@@ -51,23 +51,13 @@
   - Add proper Content-Type headers for JSON responses
   - _Requirements: 2.2, 3.2_
 
-- [ ] 9. Create sample API endpoints
-
-
-
-
-  - Implement basic GET endpoint that returns sample data
-  - Add POST endpoint that accepts and returns JSON data
-  - Test endpoints with different HTTP methods
-  - _Requirements: 2.1, 2.2, 2.3_
-
-- [ ] 10. Connect frontend to backend APIs
+- [x] 9. Connect frontend to backend APIs
   - Update API service layer to call PHP backend endpoints
   - Test API communication between frontend and backend
   - Handle API responses and errors in React components
   - _Requirements: 3.1, 3.2_
 
-- [ ] 11. Create comprehensive documentation
+- [ ] 10. Create comprehensive documentation
   - Write README.md with setup instructions for both frontend and backend
   - Document how to start development servers with specific ports
   - Include prerequisites and installation steps
