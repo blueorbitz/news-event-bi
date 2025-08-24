@@ -8,3 +8,5 @@ export { default as SearchComponent } from './SearchComponent';
 export { default as SearchComponentDemo } from './SearchComponentDemo';
 export { default as CandlestickChart } from './CandlestickChart';
 export { default as CandlestickChartDemo } from './CandlestickChartDemo';
+export { default as Dashboard } from './Dashboard';
+export { default as DashboardPage } from './DashboardPage';

@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { createChart } from 'lightweight-charts';
-import type { IChartApi, CandlestickData as LightweightCandlestickData, UTCTimestamp } from 'lightweight-charts';
+import type { IChartApi, CandlestickData as LightweightCandlestickData, Time } from 'lightweight-charts';
 import type { CandlestickData, ChartConfig } from '../types/chart';
 import { ChartTimeframe } from '../types/chart';
 import './CandlestickChart.css';
@@ -48,86 +48,41 @@ export const CandlestickChart: React.FC<CandlestickChartProps> = ({
     try {
       // Create chart with dark theme configuration
       const chart = createChart(chartContainerRef.current, {
-      width: defaultConfig.width || chartContainerRef.current.clientWidth,
-      height: defaultConfig.height || 400,
-      layout: {
-        background: {
-          color: '#0a0a0a', // --color-bg-primary
+        width: defaultConfig.width || chartContainerRef.current.clientWidth,
+        height: defaultConfig.height || 400,
+        layout: {
+          backgroundColor: '#0a0a0a',
+          textColor: '#ffffff',
         },
-        textColor: '#ffffff', // --color-text-primary
-        fontSize: 12,
-        fontFamily: 'Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif',
-      },
-      grid: {
-        vertLines: {
-          color: defaultConfig.showGrid ? '#2a2a2a' : 'transparent', // --color-chart-grid
-          style: 0, // Solid line
-          visible: defaultConfig.showGrid,
+        grid: {
+          vertLines: {
+            color: defaultConfig.showGrid ? '#2a2a2a' : 'transparent',
+            visible: defaultConfig.showGrid,
+          },
+          horzLines: {
+            color: defaultConfig.showGrid ? '#2a2a2a' : 'transparent',
+            visible: defaultConfig.showGrid,
+          },
         },
-        horzLines: {
-          color: defaultConfig.showGrid ? '#2a2a2a' : 'transparent', // --color-chart-grid
-          style: 0, // Solid line
-          visible: defaultConfig.showGrid,
+        crosshair: {
+          mode: 1,
         },
-      },
-      crosshair: {
-        mode: 1, // Normal crosshair
-        vertLine: {
-          color: '#4a4a4a', // --color-chart-axis
-          width: 1,
-          style: 3, // Dashed line
-          visible: true,
-          labelVisible: true,
+        rightPriceScale: {
+          borderColor: '#3a3a3a',
+          scaleMargins: {
+            top: 0.1,
+            bottom: defaultConfig.showVolume ? 0.3 : 0.1,
+          },
         },
-        horzLine: {
-          color: '#4a4a4a', // --color-chart-axis
-          width: 1,
-          style: 3, // Dashed line
-          visible: true,
-          labelVisible: true,
+        timeScale: {
+          borderColor: '#3a3a3a',
+          timeVisible: true,
+          secondsVisible: false,
         },
-      },
-      rightPriceScale: {
-        borderColor: '#3a3a3a', // --color-border-primary
-        textColor: '#b0b0b0', // --color-text-secondary
-        entireTextOnly: false,
-        visible: true,
-        scaleMargins: {
-          top: 0.1,
-          bottom: defaultConfig.showVolume ? 0.3 : 0.1,
-        },
-      },
-      timeScale: {
-        borderColor: '#3a3a3a', // --color-border-primary
-        timeVisible: true,
-        secondsVisible: false,
-        rightOffset: 12,
-        barSpacing: 8,
-        fixLeftEdge: false,
-        lockVisibleTimeRangeOnResize: true,
-        rightBarStaysOnScroll: true,
-        borderVisible: true,
-        visible: true,
-      },
-      handleScroll: {
-        mouseWheel: true,
-        pressedMouseMove: true,
-        horzTouchDrag: true,
-        vertTouchDrag: true,
-      },
-      handleScale: {
-        axisPressedMouseMove: true,
-        mouseWheel: true,
-        pinch: true,
-      },
-      kineticScroll: {
-        touch: true,
-        mouse: false,
-      },
-    });
+      });
 
     // Create candlestick series with dark theme colors
-    const candlestickSeries = (chart as any).addCandlestickSeries({
+    const candlestickSeries = chart.addCandlestickSeries({
       upColor: '#00d4aa', // --color-chart-green (success)
       downColor: '#ff4757', // --color-chart-red (danger)
       borderUpColor: '#00d4aa',
@@ -144,16 +99,12 @@ export const CandlestickChart: React.FC<CandlestickChartProps> = ({
     // Create volume series if enabled
     let volumeSeries: any = null;
     if (defaultConfig.showVolume) {
-      volumeSeries = (chart as any).addHistogramSeries({
-        color: '#4a4a4a', // --color-chart-axis (subtle volume bars)
+      volumeSeries = chart.addHistogramSeries({
+        color: '#4a4a4a',
         priceFormat: {
           type: 'volume',
         },
         priceScaleId: 'volume',
-        scaleMargins: {
-          top: 0.7,
-          bottom: 0,
-        },
       });
     }
 
@@ -200,7 +151,7 @@ export const CandlestickChart: React.FC<CandlestickChartProps> = ({
     try {
       // Transform data to lightweight-charts format
       const chartData: LightweightCandlestickData[] = data.map(item => ({
-        time: (item.timestamp / 1000) as UTCTimestamp, // Convert to seconds
+        time: (item.timestamp / 1000) as Time, // Convert to seconds
         open: item.open,
         high: item.high,
         low: item.low,
@@ -216,7 +167,7 @@ export const CandlestickChart: React.FC<CandlestickChartProps> = ({
       // Set volume data if volume series exists
       if (volumeSeriesRef.current && defaultConfig.showVolume) {
         const volumeData = data.map(item => ({
-          time: (item.timestamp / 1000) as UTCTimestamp,
+          time: (item.timestamp / 1000) as Time,
           value: item.volume,
           color: item.close >= item.open ? '#00d4aa40' : '#ff475740', // Semi-transparent colors
         }));

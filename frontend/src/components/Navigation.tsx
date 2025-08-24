@@ -25,6 +25,11 @@ const Navigation: React.FC = () => {
             Chart Demo
           </Link>
         </li>
+        <li>
+          <Link to="/dashboard" style={{ textDecoration: 'none', color: '#646cff' }}>
+            Dashboard
+          </Link>
+        </li>
       </ul>
     </nav>
   );

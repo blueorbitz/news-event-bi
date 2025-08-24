@@ -4,3 +4,5 @@ export {
   useConnectivityTest, 
   useJsonPost 
 } from './useApi';
+
+export { useDashboard, type DashboardHook } from './useDashboard';

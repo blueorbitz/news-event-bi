@@ -76,9 +76,9 @@ class YahooFinanceService {
         
         $searchParams = http_build_query([
             'interval' => '1d',
-            'period1' => $this->getPeriodStartTimestamp($period),
+            'period1' => $this->getPeriodStartTimestamp('5y'),
             'period2' => time(),
-            'events' => 'history'
+            'events' => 'div%7Csplit'
         ]);
         
         $url = self::CHART_BASE_URL . '/' . $symbol . '?' . $searchParams;
