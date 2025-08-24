@@ -1,6 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Navigation, Home, About, DataProviderSelectorDemo } from './components';
+import { Navigation, Home, About, DataProviderSelectorDemo, SearchComponent } from './components';
 import './App.css';
 
 const App: React.FC = () => {

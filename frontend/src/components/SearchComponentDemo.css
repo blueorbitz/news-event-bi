@@ -1,0 +1,203 @@
+/* SearchComponentDemo Styles */
+
+.search-demo {
+  min-height: 100vh;
+  background-color: var(--color-bg-primary);
+  padding: var(--space-xl) var(--space-md);
+}
+
+.search-demo-container {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.search-demo h2 {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-2xl);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-md);
+  text-align: center;
+}
+
+.search-demo-description {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  text-align: center;
+  margin-bottom: var(--space-2xl);
+  line-height: var(--line-height-relaxed);
+}
+
+.search-demo-controls {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  margin-bottom: var(--space-xl);
+}
+
+.search-demo-result {
+  margin-bottom: var(--space-xl);
+}
+
+.search-demo-result h3 {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-md);
+}
+
+.selected-symbol-card {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-lg);
+  animation: fade-in var(--transition-normal) ease-in-out;
+}
+
+.symbol-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-sm);
+}
+
+.symbol-ticker {
+  font-size: var(--font-size-xl);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-success);
+}
+
+.symbol-provider {
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-muted);
+  background-color: var(--color-bg-tertiary);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  text-transform: uppercase;
+}
+
+.symbol-name {
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  color: var(--color-text-primary);
+  margin-bottom: var(--space-md);
+}
+
+.symbol-meta {
+  display: flex;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+
+.symbol-type,
+.symbol-exchange,
+.symbol-currency {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  padding: var(--space-xs) var(--space-sm);
+  border-radius: var(--radius-sm);
+  background-color: var(--color-bg-primary);
+  color: var(--color-text-secondary);
+}
+
+.symbol-type {
+  color: var(--color-info);
+  text-transform: uppercase;
+}
+
+.search-demo-features {
+  background-color: var(--color-bg-secondary);
+  border: 1px solid var(--color-border-primary);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+}
+
+.search-demo-features h3 {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-md);
+}
+
+.search-demo-features ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.search-demo-features li {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-sm);
+  padding-left: var(--space-md);
+  position: relative;
+}
+
+.search-demo-features li:last-child {
+  margin-bottom: 0;
+}
+
+/* Fade-in animation */
+@keyframes fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 639px) {
+  .search-demo {
+    padding: var(--space-lg) var(--space-sm);
+  }
+  
+  .search-demo-controls {
+    padding: var(--space-lg);
+  }
+  
+  .selected-symbol-card {
+    padding: var(--space-md);
+  }
+  
+  .symbol-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-sm);
+  }
+  
+  .symbol-meta {
+    flex-direction: column;
+    gap: var(--space-xs);
+  }
+  
+  .search-demo-features {
+    padding: var(--space-lg);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 767px) {
+  .search-demo {
+    padding: var(--space-xl) var(--space-md);
+  }
+}
+
+/* Accessibility improvements */
+@media (prefers-reduced-motion: reduce) {
+  .selected-symbol-card {
+    animation: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .search-demo-controls,
+  .selected-symbol-card,
+  .search-demo-features {
+    border-width: 2px;
+  }
+}

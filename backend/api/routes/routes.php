@@ -213,4 +213,94 @@ $router->addRoute('GET', 'api/core-cpi', function($params = [], $router = null) 
         $router->sendErrorResponse('Failed to retrieve Core CPI data: ' . $e->getMessage(), 500);
     }
 });
+
+// Yahoo Finance search endpoint
+$router->addRoute('GET', 'api/yahoo/search', function($params = [], $router = null) {
+    try {
+        require_once __DIR__ . '/../services/YahooFinanceService.php';
+        
+        $query = isset($_GET['q']) ? $_GET['q'] : '';
+        
+        if (empty($query)) {
+            $router->sendErrorResponse('Query parameter "q" is required', 400);
+        }
+        
+        $yahooService = new YahooFinanceService();
+        $results = $yahooService->searchSymbols($query);
+        
+        $router->sendJsonResponse([
+            'quotes' => $results,
+            'count' => count($results),
+            'query' => $query
+        ], 'Search completed successfully');
+        
+    } catch (Exception $e) {
+        $router->sendErrorResponse('Search failed: ' . $e->getMessage(), 500);
+    }
+});
+
+// Yahoo Finance historical data endpoint
+$router->addRoute('GET', 'api/yahoo/chart/{symbol}', function($params = [], $router = null) {
+    try {
+        require_once __DIR__ . '/../services/YahooFinanceService.php';
+        
+        if (empty($params['symbol'])) {
+            $router->sendErrorResponse('Symbol parameter is required', 400);
+        }
+        
+        $symbol = $params['symbol'];
+        $period = isset($_GET['period']) ? $_GET['period'] : '1y';
+        
+        $yahooService = new YahooFinanceService();
+        $data = $yahooService->getHistoricalData($symbol, $period);
+        
+        $router->sendJsonResponse([
+            'chart' => [
+                'result' => [
+                    [
+                        'symbol' => $symbol,
+                        'timestamp' => array_column($data, 'timestamp'),
+                        'indicators' => [
+                            'quote' => [
+                                [
+                                    'open' => array_column($data, 'open'),
+                                    'high' => array_column($data, 'high'),
+                                    'low' => array_column($data, 'low'),
+                                    'close' => array_column($data, 'close'),
+                                    'volume' => array_column($data, 'volume')
+                                ]
+                            ]
+                        ]
+                    ]
+                ]
+            ]
+        ], 'Historical data retrieved successfully');
+        
+    } catch (Exception $e) {
+        $router->sendErrorResponse('Failed to retrieve historical data: ' . $e->getMessage(), 500);
+    }
+});
+
+// Yahoo Finance symbol validation endpoint
+$router->addRoute('GET', 'api/yahoo/validate/{symbol}', function($params = [], $router = null) {
+    try {
+        require_once __DIR__ . '/../services/YahooFinanceService.php';
+        
+        if (empty($params['symbol'])) {
+            $router->sendErrorResponse('Symbol parameter is required', 400);
+        }
+        
+        $symbol = $params['symbol'];
+        $yahooService = new YahooFinanceService();
+        $isValid = $yahooService->validateSymbol($symbol);
+        
+        $router->sendJsonResponse([
+            'symbol' => $symbol,
+            'valid' => $isValid
+        ], 'Symbol validation completed');
+        
+    } catch (Exception $e) {
+        $router->sendErrorResponse('Validation failed: ' . $e->getMessage(), 500);
+    }
+});
 ?>

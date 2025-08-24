@@ -155,6 +155,60 @@ export class ApiService {
       };
     }
   }
+
+  /**
+   * Yahoo Finance API methods
+   */
+  
+  /**
+   * Search for stock symbols using Yahoo Finance
+   */
+  static async searchYahooSymbols(query: string): Promise<{
+    quotes: any[];
+    count: number;
+    query: string;
+  }> {
+    try {
+      const response: ApiResponse = await apiClient.get(`/api/yahoo/search?q=${encodeURIComponent(query)}`);
+      return response.data;
+    } catch (error) {
+      ErrorHandler.logError(error, 'Yahoo Finance Search');
+      throw error;
+    }
+  }
+
+  /**
+   * Get historical data for a stock symbol
+   */
+  static async getYahooHistoricalData(symbol: string, period: string = '1y'): Promise<{
+    chart: {
+      result: any[];
+    };
+  }> {
+    try {
+      const response: ApiResponse = await apiClient.get(`/api/yahoo/chart/${symbol}?period=${encodeURIComponent(period)}`);
+      return response.data;
+    } catch (error) {
+      ErrorHandler.logError(error, 'Yahoo Finance Historical Data');
+      throw error;
+    }
+  }
+
+  /**
+   * Validate a stock symbol
+   */
+  static async validateYahooSymbol(symbol: string): Promise<{
+    symbol: string;
+    valid: boolean;
+  }> {
+    try {
+      const response: ApiResponse = await apiClient.get(`/api/yahoo/validate/${symbol}`);
+      return response.data;
+    } catch (error) {
+      ErrorHandler.logError(error, 'Yahoo Finance Symbol Validation');
+      throw error;
+    }
+  }
 }
 
 export default ApiService;

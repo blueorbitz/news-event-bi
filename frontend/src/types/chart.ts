@@ -97,37 +97,19 @@ export interface CoingeckoApiResponse {
   total_volumes: [number, number][];
 }
 
-// Yahoo Finance Search Response
+// Yahoo Finance Search Response (from PHP backend)
 export interface YahooSearchApiResponse {
-  explains: any[];
   count: number;
+  query: string;
   quotes: Array<{
-    exchange: string;
-    shortname: string;
-    quoteType: string;
+    id: string;
     symbol: string;
-    index: string;
-    score: number;
-    typeDisp: string;
-    longname: string;
-    exchDisp: string;
-    isYahooFinance: boolean;
+    name: string;
+    type: string;
+    provider: string;
+    exchange?: string;
+    currency?: string;
   }>;
-  news: any[];
-  nav: any[];
-  lists: any[];
-  researchReports: any[];
-  screenerFieldResults: any[];
-  totalTime: number;
-  timeTakenForQuotes: number;
-  timeTakenForNews: number;
-  timeTakenForAlgowatchlist: number;
-  timeTakenForPredefinedScreener: number;
-  timeTakenForCrunchbase: number;
-  timeTakenForNav: number;
-  timeTakenForResearchReports: number;
-  timeTakenForScreenerField: number;
-  timeTakenForCulturalAssets: number;
 }
 
 // Coingecko Search Response

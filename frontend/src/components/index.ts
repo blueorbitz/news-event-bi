@@ -4,3 +4,5 @@ export { default as About } from './About';
 export { default as Navigation } from './Navigation';
 export { default as DataProviderSelector } from './DataProviderSelector';
 export { default as DataProviderSelectorDemo } from './DataProviderSelectorDemo';
+export { default as SearchComponent } from './SearchComponent';
+export { default as SearchComponentDemo } from './SearchComponentDemo';
