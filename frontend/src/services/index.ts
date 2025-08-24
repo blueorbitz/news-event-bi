@@ -6,6 +6,9 @@ export { default as ApiService } from './apiService';
 // Export Yahoo Finance service
 export { YahooFinanceService, yahooFinanceService } from './yahooFinanceService';
 
+// Export Chart Data service
+export { ChartDataService, chartDataService } from './chartDataService';
+
 // Re-export types for convenience
 export type {
   ApiResponse,

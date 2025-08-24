@@ -35,7 +35,7 @@
   - Write basic tests for placeholder functionality
   - _Requirements: 2.3, 2.4, 2.5_
 
-- [ ] 6. Create chart data transformation service
+- [x] 6. Create chart data transformation service
   - Implement chartDataService.ts to transform API responses to chart format
   - Create functions to normalize Yahoo Finance and Coingecko data structures
   - Add data validation and error handling for malformed API responses
