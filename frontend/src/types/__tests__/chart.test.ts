@@ -5,7 +5,17 @@ import type {
   SearchResult, 
   CandlestickData, 
   ChartConfig, 
-  AppState 
+  AppState,
+  AppError
+} from '../chart';
+
+import { 
+  DataProviderEnum, 
+  AssetType, 
+  ChartTimeframe, 
+  ErrorType, 
+  ApiErrorCode,
+  LoadingState 
 } from '../chart';
 
 // Test type definitions compile correctly
@@ -20,12 +30,15 @@ describe('Chart Types', () => {
       id: 'AAPL',
       symbol: 'AAPL',
       name: 'Apple Inc.',
-      type: 'stock',
-      provider: 'yahoo'
+      type: AssetType.STOCK,
+      provider: DataProviderEnum.YAHOO,
+      exchange: 'NASDAQ',
+      currency: 'USD'
     };
     
     expect(searchResult.id).toBe('AAPL');
-    expect(searchResult.type).toBe('stock');
+    expect(searchResult.type).toBe(AssetType.STOCK);
+    expect(searchResult.provider).toBe(DataProviderEnum.YAHOO);
   });
 
   it('should define CandlestickData interface correctly', () => {
@@ -44,32 +57,71 @@ describe('Chart Types', () => {
 
   it('should define ChartConfig interface correctly', () => {
     const config: ChartConfig = {
-      timeframe: '1d',
+      timeframe: ChartTimeframe.ONE_DAY,
       showVolume: true,
       showGrid: true,
-      theme: 'dark'
+      theme: 'dark',
+      height: 400,
+      width: 800
     };
     
     expect(config.theme).toBe('dark');
     expect(config.showVolume).toBe(true);
+    expect(config.timeframe).toBe(ChartTimeframe.ONE_DAY);
   });
 
   it('should define AppState interface correctly', () => {
     const appState: AppState = {
-      selectedProvider: 'yahoo',
+      selectedProvider: DataProviderEnum.YAHOO,
       selectedSymbol: null,
       chartData: [],
       isLoading: false,
       error: null,
       chartConfig: {
-        timeframe: '1d',
+        timeframe: ChartTimeframe.ONE_DAY,
         showVolume: true,
         showGrid: true,
         theme: 'dark'
       }
     };
     
-    expect(appState.selectedProvider).toBe('yahoo');
+    expect(appState.selectedProvider).toBe(DataProviderEnum.YAHOO);
     expect(appState.isLoading).toBe(false);
+  });
+
+  it('should define enums correctly', () => {
+    expect(DataProviderEnum.YAHOO).toBe('yahoo');
+    expect(DataProviderEnum.COINGECKO).toBe('coingecko');
+    
+    expect(AssetType.STOCK).toBe('stock');
+    expect(AssetType.CRYPTO).toBe('crypto');
+    
+    expect(ChartTimeframe.ONE_DAY).toBe('1d');
+    expect(ChartTimeframe.ONE_WEEK).toBe('1w');
+    expect(ChartTimeframe.ONE_MONTH).toBe('1m');
+    
+    expect(ErrorType.NETWORK).toBe('network');
+    expect(ErrorType.VALIDATION).toBe('validation');
+    expect(ErrorType.API_LIMIT).toBe('api_limit');
+    
+    expect(ApiErrorCode.UNAUTHORIZED).toBe('UNAUTHORIZED');
+    expect(ApiErrorCode.RATE_LIMITED).toBe('RATE_LIMITED');
+    
+    expect(LoadingState.IDLE).toBe('idle');
+    expect(LoadingState.LOADING).toBe('loading');
+  });
+
+  it('should define AppError interface correctly', () => {
+    const appError: AppError = {
+      type: ErrorType.NETWORK,
+      message: 'Network connection failed',
+      details: 'Unable to reach Yahoo Finance API',
+      timestamp: Date.now(),
+      retryable: true
+    };
+    
+    expect(appError.type).toBe(ErrorType.NETWORK);
+    expect(appError.retryable).toBe(true);
+    expect(typeof appError.timestamp).toBe('number');
   });
 });
