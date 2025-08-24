@@ -1,6 +1,8 @@
 /* Import component styles */
 @import './components.css';
 @import './utilities.css';
+@import './components/DataProviderSelector.css';
+@import './components/DataProviderSelectorDemo.css';
 
 /* App-specific styles */
 #root {

@@ -42,7 +42,7 @@
   - Write unit tests for data transformation functions
   - _Requirements: 3.1, 3.2, 3.5_
 
-- [ ] 7. Build DataProviderSelector component (Yahoo Finance focused)
+- [x] 7. Build DataProviderSelector component (Yahoo Finance focused)
   - Create minimalist toggle/tab component with Yahoo Finance as primary option
   - Add Coingecko option that shows "Coming Soon" message when selected
   - Implement smooth transitions and dark theme styling

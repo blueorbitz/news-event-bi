@@ -1,6 +1,6 @@
 import React from 'react';
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
-import { Navigation, Home, About } from './components';
+import { Navigation, Home, About, DataProviderSelectorDemo } from './components';
 import './App.css';
 
 const App: React.FC = () => {
@@ -12,6 +12,7 @@ const App: React.FC = () => {
           <Routes>
             <Route path="/" element={<Home />} />
             <Route path="/about" element={<About />} />
+            <Route path="/demo" element={<DataProviderSelectorDemo />} />
           </Routes>
         </main>
       </div>

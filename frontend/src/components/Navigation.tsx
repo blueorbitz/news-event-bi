@@ -15,6 +15,11 @@ const Navigation: React.FC = () => {
             About
           </Link>
         </li>
+        <li>
+          <Link to="/demo" style={{ textDecoration: 'none', color: '#646cff' }}>
+            Provider Demo
+          </Link>
+        </li>
       </ul>
     </nav>
   );
