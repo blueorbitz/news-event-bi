@@ -7,21 +7,19 @@
   - _Requirements: 5.1, 5.2_
 
 - [x] 2. Implement core data models and TypeScript interfaces
-
   - Create TypeScript interfaces for SearchResult, CandlestickData, ChartConfig, and AppState
   - Define API response models for Yahoo Finance and Coingecko
   - Create error handling types and enums for different error scenarios
   - _Requirements: 5.1, 5.2, 5.3_
 
 - [x] 3. Create dark theme CSS foundation and design system
-
   - Set up CSS custom properties for dark theme color palette
   - Create base styles for minimalist, modern design with clean typography
   - Implement responsive breakpoints and mobile-first CSS Grid/Flexbox layouts
   - Create reusable CSS classes for buttons, inputs, cards, and animations
   - _Requirements: 4.1, 4.2, 4.3_
 
-- [ ] 4. Implement Yahoo Finance API service
+- [x] 4. Implement Yahoo Finance API service
   - Create yahooFinanceService.ts with search and historical data methods
   - Implement search_symbol function using query2.finance.yahoo.com endpoint
   - Implement query_ohlcv function using query1.finance.yahoo.com chart endpoint
