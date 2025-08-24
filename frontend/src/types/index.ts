@@ -7,3 +7,7 @@ export type {
 } from './api';
 
 export { ApiClientError } from './api';
+
+// Export chart-specific types
+export * from './chart';
+export * from './services';
