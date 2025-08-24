@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dark Theme Design System Demo</title>
+    <link rel="stylesheet" href="./index.css">
+    <link rel="stylesheet" href="./components.css">
+    <link rel="stylesheet" href="./utilities.css">
+</head>
+<body>
+    <div class="container py-xl">
+        <h1>Dark Theme Design System Demo</h1>
+        <p>This page demonstrates the dark theme design system components and utilities.</p>
+
+        <!-- Color Palette -->
+        <section class="mb-2xl">
+            <h2>Color Palette</h2>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-md">
+                <div class="card">
+                    <div class="w-full h-16 bg-primary rounded-md mb-sm"></div>
+                    <p class="text-sm font-medium">Primary Background</p>
+                    <code class="text-xs">#0a0a0a</code>
+                </div>
+                <div class="card">
+                    <div class="w-full h-16 bg-secondary rounded-md mb-sm"></div>
+                    <p class="text-sm font-medium">Secondary Background</p>
+                    <code class="text-xs">#1a1a1a</code>
+                </div>
+                <div class="card">
+                    <div class="w-full h-16 bg-tertiary rounded-md mb-sm"></div>
+                    <p class="text-sm font-medium">Tertiary Background</p>
+                    <code class="text-xs">#2a2a2a</code>
+                </div>
+                <div class="card">
+                    <div class="w-full h-16 bg-success rounded-md mb-sm"></div>
+                    <p class="text-sm font-medium">Success/Accent</p>
+                    <code class="text-xs">#00d4aa</code>
+                </div>
+            </div>
+        </section>
+
+        <!-- Typography -->
+        <section class="mb-2xl">
+            <h2>Typography</h2>
+            <div class="space-y-md">
+                <h1>Heading 1 - Main Title</h1>
+                <h2>Heading 2 - Section Title</h2>
+                <h3>Heading 3 - Subsection</h3>
+                <h4>Heading 4 - Component Title</h4>
+                <p class="text-primary">Primary text color for main content</p>
+                <p class="text-secondary">Secondary text color for supporting content</p>
+                <p class="text-muted">Muted text color for less important information</p>
+            </div>
+        </section>
+
+        <!-- Buttons -->
+        <section class="mb-2xl">
+            <h2>Buttons</h2>
+            <div class="space-y-lg">
+                <div class="flex flex-wrap gap-md">
+                    <button class="btn btn-primary">Primary Button</button>
+                    <button class="btn btn-secondary">Secondary Button</button>
+                    <button class="btn btn-outline">Outline Button</button>
+                    <button class="btn btn-ghost">Ghost Button</button>
+                    <button class="btn btn-danger">Danger Button</button>
+                </div>
+                <div class="flex flex-wrap gap-md">
+                    <button class="btn btn-primary btn-sm">Small</button>
+                    <button class="btn btn-primary">Default</button>
+                    <button class="btn btn-primary btn-lg">Large</button>
+                    <button class="btn btn-primary btn-xl">Extra Large</button>
+                </div>
+                <div class="flex flex-wrap gap-md">
+                    <button class="btn btn-primary" disabled>Disabled Primary</button>
+                    <button class="btn btn-secondary" disabled>Disabled Secondary</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Elements -->
+        <section class="mb-2xl">
+            <h2>Form Elements</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-lg">
+                <div class="space-y-md">
+                    <div>
+                        <label class="block text-sm font-medium mb-xs">Default Input</label>
+                        <input type="text" class="input" placeholder="Enter text here...">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-xs">Success Input</label>
+                        <input type="text" class="input input-success" value="Valid input" readonly>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-xs">Error Input</label>
+                        <input type="text" class="input input-error" value="Invalid input" readonly>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-xs">Select Dropdown</label>
+                        <select class="select">
+                            <option>Choose an option</option>
+                            <option>Yahoo Finance</option>
+                            <option>Coingecko</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="space-y-md">
+                    <div>
+                        <label class="block text-sm font-medium mb-xs">Small Input</label>
+                        <input type="text" class="input input-sm" placeholder="Small input">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-xs">Large Input</label>
+                        <input type="text" class="input input-lg" placeholder="Large input">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium mb-xs">Disabled Input</label>
+                        <input type="text" class="input" placeholder="Disabled input" disabled>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Cards -->
+        <section class="mb-2xl">
+            <h2>Cards</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-lg">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Default Card</h3>
+                        <p class="card-subtitle">Basic card with header</p>
+                    </div>
+                    <div class="card-body">
+                        <p>This is the card body content. It can contain any type of content.</p>
+                    </div>
+                    <div class="card-footer">
+                        <button class="btn btn-sm btn-outline">Action</button>
+                        <span class="text-sm text-muted">Footer text</span>
+                    </div>
+                </div>
+                <div class="card card-elevated">
+                    <div class="card-header">
+                        <h3 class="card-title">Elevated Card</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>This card has enhanced shadow for more prominence.</p>
+                    </div>
+                </div>
+                <div class="card card-interactive">
+                    <div class="card-header">
+                        <h3 class="card-title">Interactive Card</h3>
+                    </div>
+                    <div class="card-body">
+                        <p>This card responds to hover and focus interactions.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Badges and Alerts -->
+        <section class="mb-2xl">
+            <h2>Badges & Alerts</h2>
+            <div class="space-y-lg">
+                <div class="flex flex-wrap gap-md">
+                    <span class="badge badge-primary">Primary</span>
+                    <span class="badge badge-secondary">Secondary</span>
+                    <span class="badge badge-success">Success</span>
+                    <span class="badge badge-danger">Danger</span>
+                    <span class="badge badge-warning">Warning</span>
+                    <span class="badge badge-info">Info</span>
+                </div>
+                <div class="space-y-md">
+                    <div class="alert alert-success">
+                        <strong>Success!</strong> Your operation completed successfully.
+                    </div>
+                    <div class="alert alert-danger">
+                        <strong>Error!</strong> Something went wrong. Please try again.
+                    </div>
+                    <div class="alert alert-warning">
+                        <strong>Warning!</strong> Please check your input before proceeding.
+                    </div>
+                    <div class="alert alert-info">
+                        <strong>Info:</strong> Here's some helpful information for you.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading States -->
+        <section class="mb-2xl">
+            <h2>Loading States</h2>
+            <div class="space-y-lg">
+                <div class="flex items-center gap-lg">
+                    <div class="spinner"></div>
+                    <div class="spinner spinner-sm"></div>
+                    <div class="spinner spinner-lg"></div>
+                </div>
+                <div class="space-y-sm">
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text"></div>
+                    <div class="skeleton skeleton-text"></div>
+                </div>
+                <div class="flex items-center gap-md">
+                    <div class="skeleton skeleton-avatar"></div>
+                    <div class="flex-1 space-y-xs">
+                        <div class="skeleton skeleton-text"></div>
+                        <div class="skeleton skeleton-text"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Provider Selector Demo -->
+        <section class="mb-2xl">
+            <h2>Provider Selector</h2>
+            <div class="provider-selector" style="max-width: 300px;">
+                <button class="provider-option active">
+                    📈 Yahoo Finance
+                </button>
+                <button class="provider-option">
+                    🪙 Coingecko
+                </button>
+            </div>
+        </section>
+
+        <!-- Chart Container Demo -->
+        <section class="mb-2xl">
+            <h2>Chart Container</h2>
+            <div class="chart-container">
+                <div class="chart-header">
+                    <div>
+                        <h3 class="chart-title">AAPL - Apple Inc.</h3>
+                        <p class="chart-subtitle">NASDAQ • Real-time data</p>
+                    </div>
+                </div>
+                <div class="chart-content">
+                    <div class="empty-state">
+                        <div class="empty-state-icon">📊</div>
+                        <h4 class="empty-state-title">Chart Placeholder</h4>
+                        <p class="empty-state-message">
+                            This is where the interactive candlestick chart will be displayed.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Responsive Grid Demo -->
+        <section class="mb-2xl">
+            <h2>Responsive Grid</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-md">
+                <div class="card p-md text-center">
+                    <h4>Item 1</h4>
+                    <p class="text-sm text-secondary">Responsive grid item</p>
+                </div>
+                <div class="card p-md text-center">
+                    <h4>Item 2</h4>
+                    <p class="text-sm text-secondary">Responsive grid item</p>
+                </div>
+                <div class="card p-md text-center">
+                    <h4>Item 3</h4>
+                    <p class="text-sm text-secondary">Responsive grid item</p>
+                </div>
+                <div class="card p-md text-center">
+                    <h4>Item 4</h4>
+                    <p class="text-sm text-secondary">Responsive grid item</p>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Simple interactivity demo
+        document.querySelectorAll('.provider-option').forEach(button => {
+            button.addEventListener('click', () => {
+                document.querySelectorAll('.provider-option').forEach(b => b.classList.remove('active'));
+                button.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
