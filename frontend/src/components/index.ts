@@ -6,3 +6,5 @@ export { default as DataProviderSelector } from './DataProviderSelector';
 export { default as DataProviderSelectorDemo } from './DataProviderSelectorDemo';
 export { default as SearchComponent } from './SearchComponent';
 export { default as SearchComponentDemo } from './SearchComponentDemo';
+export { default as CandlestickChart } from './CandlestickChart';
+export { default as CandlestickChartDemo } from './CandlestickChartDemo';

@@ -1,0 +1,385 @@
+/* CandlestickChart Component Styles */
+
+.candlestick-chart {
+  width: 100%;
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--color-border-primary);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: all var(--transition-normal);
+}
+
+.candlestick-chart:hover {
+  border-color: var(--color-border-focus);
+  box-shadow: var(--glow-accent);
+}
+
+.candlestick-chart__container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: var(--color-bg-primary);
+}
+
+.candlestick-chart__canvas {
+  width: 100%;
+  height: 400px;
+  background-color: var(--color-bg-primary);
+}
+
+/* Loading States */
+.candlestick-chart__loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 400px;
+  padding: var(--space-xl);
+  background-color: var(--color-bg-primary);
+}
+
+.candlestick-chart__skeleton {
+  width: 100%;
+  max-width: 600px;
+  height: 300px;
+  background-color: var(--color-bg-secondary);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  margin-bottom: var(--space-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.candlestick-chart__skeleton::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.05),
+    transparent
+  );
+  animation: skeleton-shimmer 2s infinite;
+}
+
+@keyframes skeleton-shimmer {
+  0% {
+    left: -100%;
+  }
+  100% {
+    left: 100%;
+  }
+}
+
+.candlestick-chart__skeleton-header {
+  width: 60%;
+  height: 20px;
+  background-color: var(--color-bg-tertiary);
+  border-radius: var(--radius-sm);
+  margin-bottom: var(--space-md);
+}
+
+.candlestick-chart__skeleton-body {
+  flex: 1;
+  display: flex;
+  align-items: end;
+  height: 200px;
+  margin-bottom: var(--space-md);
+}
+
+.candlestick-chart__skeleton-bars {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  gap: 2px;
+}
+
+.candlestick-chart__skeleton-bar {
+  flex: 1;
+  background-color: var(--color-bg-tertiary);
+  border-radius: 2px;
+  min-height: 20%;
+  animation: skeleton-pulse 1.5s ease-in-out infinite alternate;
+}
+
+.candlestick-chart__skeleton-bar:nth-child(odd) {
+  animation-delay: 0.1s;
+}
+
+.candlestick-chart__skeleton-bar:nth-child(even) {
+  animation-delay: 0.2s;
+}
+
+@keyframes skeleton-pulse {
+  0% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+.candlestick-chart__skeleton-footer {
+  width: 40%;
+  height: 16px;
+  background-color: var(--color-bg-tertiary);
+  border-radius: var(--radius-sm);
+}
+
+.candlestick-chart__loading-text {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  text-align: center;
+  animation: loading-pulse 2s ease-in-out infinite;
+}
+
+@keyframes loading-pulse {
+  0%, 100% {
+    opacity: 0.6;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Error States */
+.candlestick-chart__error {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 400px;
+  padding: var(--space-xl);
+  text-align: center;
+  background-color: var(--color-bg-primary);
+}
+
+.candlestick-chart__error-icon {
+  color: var(--color-danger);
+  margin-bottom: var(--space-lg);
+  animation: error-shake 0.5s ease-in-out;
+}
+
+@keyframes error-shake {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-4px);
+  }
+  75% {
+    transform: translateX(4px);
+  }
+}
+
+.candlestick-chart__error-title {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-sm);
+}
+
+.candlestick-chart__error-message {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  margin-bottom: var(--space-lg);
+  max-width: 400px;
+  line-height: var(--line-height-relaxed);
+}
+
+.candlestick-chart__retry-button {
+  background-color: var(--color-danger);
+  color: var(--color-text-primary);
+  border: none;
+  border-radius: var(--radius-md);
+  padding: var(--space-sm) var(--space-lg);
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-medium);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  outline: none;
+}
+
+.candlestick-chart__retry-button:hover {
+  background-color: #ff6b7a;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
+
+.candlestick-chart__retry-button:active {
+  transform: translateY(0);
+  box-shadow: var(--shadow-sm);
+}
+
+.candlestick-chart__retry-button:focus {
+  box-shadow: 0 0 0 3px rgba(255, 71, 87, 0.3);
+}
+
+/* Empty States */
+.candlestick-chart__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 400px;
+  padding: var(--space-xl);
+  text-align: center;
+  background-color: var(--color-bg-primary);
+}
+
+.candlestick-chart__empty-icon {
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-lg);
+  animation: empty-float 3s ease-in-out infinite;
+}
+
+@keyframes empty-float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.candlestick-chart__empty-title {
+  color: var(--color-text-primary);
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  margin-bottom: var(--space-sm);
+}
+
+.candlestick-chart__empty-message {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-sm);
+  max-width: 300px;
+  line-height: var(--line-height-relaxed);
+}
+
+/* Responsive Design */
+@media (max-width: 640px) {
+  .candlestick-chart {
+    border-radius: var(--radius-md);
+    margin: 0 calc(-1 * var(--space-md));
+  }
+  
+  .candlestick-chart__canvas {
+    height: 300px;
+  }
+  
+  .candlestick-chart__loading,
+  .candlestick-chart__error,
+  .candlestick-chart__empty {
+    height: 300px;
+    padding: var(--space-lg);
+  }
+  
+  .candlestick-chart__skeleton {
+    height: 200px;
+    padding: var(--space-md);
+  }
+  
+  .candlestick-chart__skeleton-body {
+    height: 120px;
+  }
+  
+  .candlestick-chart__error-message,
+  .candlestick-chart__empty-message {
+    font-size: var(--font-size-xs);
+  }
+}
+
+@media (min-width: 768px) {
+  .candlestick-chart__canvas {
+    height: 450px;
+  }
+  
+  .candlestick-chart__loading,
+  .candlestick-chart__error,
+  .candlestick-chart__empty {
+    height: 450px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .candlestick-chart__canvas {
+    height: 500px;
+  }
+  
+  .candlestick-chart__loading,
+  .candlestick-chart__error,
+  .candlestick-chart__empty {
+    height: 500px;
+  }
+}
+
+/* Touch and Mobile Optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .candlestick-chart:hover {
+    border-color: var(--color-border-primary);
+    box-shadow: var(--shadow-md);
+  }
+  
+  .candlestick-chart__retry-button:hover {
+    background-color: var(--color-danger);
+    transform: none;
+  }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+  .candlestick-chart {
+    border-width: 2px;
+  }
+  
+  .candlestick-chart__skeleton-header,
+  .candlestick-chart__skeleton-bar,
+  .candlestick-chart__skeleton-footer {
+    background-color: var(--color-border-primary);
+  }
+}
+
+/* Reduced motion support */
+@media (prefers-reduced-motion: reduce) {
+  .candlestick-chart,
+  .candlestick-chart__retry-button {
+    transition: none;
+  }
+  
+  .candlestick-chart__skeleton::before,
+  .candlestick-chart__skeleton-bar,
+  .candlestick-chart__loading-text,
+  .candlestick-chart__error-icon,
+  .candlestick-chart__empty-icon {
+    animation: none;
+  }
+}
+
+/* Print styles */
+@media print {
+  .candlestick-chart {
+    border: 1px solid #000;
+    box-shadow: none;
+    background-color: #fff;
+  }
+  
+  .candlestick-chart__container,
+  .candlestick-chart__canvas {
+    background-color: #fff;
+  }
+  
+  .candlestick-chart__loading,
+  .candlestick-chart__error,
+  .candlestick-chart__empty {
+    background-color: #fff;
+    color: #000;
+  }
+}

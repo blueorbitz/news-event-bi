@@ -1,21 +1,61 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import SearchComponent from './SearchComponent';
 import DataProviderSelector from './DataProviderSelector';
-import type { DataProvider, SearchResult } from '../types';
+import CandlestickChart from './CandlestickChart';
+import type { DataProvider, SearchResult, CandlestickData } from '../types';
 import { DataProviderEnum } from '../types';
+import { yahooFinanceService } from '../services/yahooFinanceService';
 import './SearchComponentDemo.css';
 
 const SearchComponentDemo: React.FC = () => {
   const [selectedProvider, setSelectedProvider] = useState<DataProvider>(DataProviderEnum.YAHOO);
   const [selectedSymbol, setSelectedSymbol] = useState<SearchResult | null>(null);
+  const [chartData, setChartData] = useState<CandlestickData[]>([]);
+  const [chartLoading, setChartLoading] = useState(false);
+  const [chartError, setChartError] = useState<string | null>(null);
 
   const handleProviderChange = (provider: DataProvider) => {
     setSelectedProvider(provider);
     setSelectedSymbol(null); // Clear selection when provider changes
+    setChartData([]); // Clear chart data
+    setChartError(null);
   };
 
   const handleSymbolSelect = (symbol: SearchResult) => {
     setSelectedSymbol(symbol);
+  };
+
+  // Load chart data when a symbol is selected
+  useEffect(() => {
+    if (!selectedSymbol || selectedProvider !== DataProviderEnum.YAHOO) {
+      setChartData([]);
+      setChartError(null);
+      return;
+    }
+
+    const loadChartData = async () => {
+      setChartLoading(true);
+      setChartError(null);
+
+      try {
+        const data = await yahooFinanceService.getHistoricalData(selectedSymbol.symbol, '1y');
+        setChartData(data);
+      } catch (error) {
+        console.error('Failed to load chart data:', error);
+        setChartError(error instanceof Error ? error.message : 'Failed to load chart data');
+        setChartData([]);
+      } finally {
+        setChartLoading(false);
+      }
+    };
+
+    loadChartData();
+  }, [selectedSymbol, selectedProvider]);
+
+  const handleChartRetry = () => {
+    if (selectedSymbol) {
+      handleSymbolSelect(selectedSymbol); // Trigger reload
+    }
   };
 
   return (
@@ -58,6 +98,33 @@ const SearchComponentDemo: React.FC = () => {
                 )}
               </div>
             </div>
+
+            {/* Chart Section */}
+            {selectedProvider === DataProviderEnum.YAHOO && (
+              <div className="search-demo-chart">
+                <h4>Price Chart - Last 12 Months</h4>
+                <CandlestickChart
+                  data={chartData}
+                  loading={chartLoading}
+                  error={chartError}
+                  onRetry={handleChartRetry}
+                  config={{
+                    showVolume: true,
+                    showGrid: true,
+                    height: 400,
+                  }}
+                />
+              </div>
+            )}
+
+            {selectedProvider === DataProviderEnum.COINGECKO && (
+              <div className="search-demo-chart">
+                <div className="coming-soon-message">
+                  <h4>Chart Coming Soon</h4>
+                  <p>Cryptocurrency charts will be available when Coingecko integration is complete.</p>
+                </div>
+              </div>
+            )}
           </div>
         )}
 
